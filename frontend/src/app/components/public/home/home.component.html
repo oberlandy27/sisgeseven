@@ -1,0 +1,115 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Gestión Inteligente de Contratación Técnica</h1>
+      <p class="hero-subtitle">
+        Soluciones profesionales para eventos: sonido, iluminación, pantallas, energía y personal técnico
+      </p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" class="cta-button" routerLink="/login">
+          <mat-icon>login</mat-icon>
+          Acceder al Sistema
+        </button>
+        <button mat-stroked-button class="cta-button-secondary" routerLink="/admin/dashboard">
+          <mat-icon>admin_panel_settings</mat-icon>
+          Panel de Administración
+        </button>
+      </div>
+    </div>
+    <div class="hero-background"></div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <h2 class="section-title">¿Por qué elegirnos?</h2>
+      <div class="features-grid">
+        <mat-card class="feature-card">
+          <mat-icon class="feature-icon">speed</mat-icon>
+          <h3>Gestión Eficiente</h3>
+          <p>Automatiza y optimiza todo el proceso de contratación técnica para eventos</p>
+        </mat-card>
+        <mat-card class="feature-card">
+          <mat-icon class="feature-icon">verified</mat-icon>
+          <h3>Proveedores Verificados</h3>
+          <p>Base de datos de proveedores calificados y servicios técnicos certificados</p>
+        </mat-card>
+        <mat-card class="feature-card">
+          <mat-icon class="feature-icon">analytics</mat-icon>
+          <h3>Análisis Inteligente</h3>
+          <p>Cotizaciones precisas y análisis de costos en tiempo real</p>
+        </mat-card>
+        <mat-card class="feature-card">
+          <mat-icon class="feature-icon">security</mat-icon>
+          <h3>Seguridad y Confiabilidad</h3>
+          <p>Sistema robusto para gestionar contratos y garantizar la calidad del servicio</p>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <div class="container">
+      <h2 class="section-title">Nuestros Servicios Técnicos</h2>
+      <p class="section-subtitle">Ofrecemos una amplia gama de servicios técnicos para hacer de tu evento un éxito</p>
+
+      <div class="categories-container" *ngIf="!loading">
+        <div class="category-section" *ngFor="let categoria of categorias">
+          <div class="category-header" *ngIf="serviciosPorCategoria[categoria.id]?.length">
+            <mat-icon [style.color]="categoria.color">{{ categoria.icon }}</mat-icon>
+            <h3>{{ categoria.nombre }}</h3>
+            <span class="service-count">{{ serviciosPorCategoria[categoria.id].length }} servicios</span>
+          </div>
+          
+          <div class="services-grid" *ngIf="serviciosPorCategoria[categoria.id]?.length">
+            <mat-card class="service-card" *ngFor="let servicio of serviciosPorCategoria[categoria.id]">
+              <mat-card-header>
+                <mat-card-title>{{ servicio.nombre }}</mat-card-title>
+                <mat-card-subtitle>{{ servicio.descripcion || 'Servicio profesional de calidad' }}</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="service-details">
+                  <div class="service-info">
+                    <span class="info-label">Precio Base:</span>
+                    <span class="info-value">{{ formatearPrecio(servicio.precio_base) }}</span>
+                  </div>
+                  <div class="service-info">
+                    <span class="info-label">Unidad:</span>
+                    <span class="info-value">{{ servicio.unidad_medida | titlecase }}</span>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+      </div>
+
+      <div class="loading-container" *ngIf="loading">
+        <mat-icon class="loading-icon">hourglass_empty</mat-icon>
+        <p>Cargando servicios...</p>
+      </div>
+
+      <div class="no-services" *ngIf="!loading && servicios.length === 0">
+        <mat-icon>info</mat-icon>
+        <p>No hay servicios disponibles en este momento</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>¿Listo para optimizar tu gestión de eventos?</h2>
+        <p>Únete a nuestro sistema y transforma la forma en que contratas servicios técnicos</p>
+        <button mat-raised-button color="accent" class="cta-button-large" routerLink="/login">
+          <mat-icon>rocket_launch</mat-icon>
+          Comenzar Ahora
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+

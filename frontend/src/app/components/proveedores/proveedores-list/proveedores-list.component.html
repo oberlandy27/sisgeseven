@@ -1,0 +1,108 @@
+<div class="proveedores-container">
+  <div class="header-actions">
+    <h1>Proveedores</h1>
+    <button mat-raised-button color="primary" [routerLink]="['/admin/proveedores/nuevo']">
+      <mat-icon>add</mat-icon>
+      Nuevo Proveedor
+    </button>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="filtros">
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+          <mat-select [(ngModel)]="filtros.activo" (selectionChange)="aplicarFiltros()">
+            <mat-option value="">Todos</mat-option>
+            <mat-option value="true">Activos</mat-option>
+            <mat-option value="false">Inactivos</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Categoría de Servicio</mat-label>
+          <mat-select [(ngModel)]="filtros.categoria_servicio" (selectionChange)="aplicarFiltros()">
+            <mat-option value="">Todas</mat-option>
+            <mat-option *ngFor="let categoria of categoriasServicio" [value]="categoria">
+              {{ categoria | titlecase }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-button (click)="limpiarFiltros()">
+          <mat-icon>clear</mat-icon>
+          Limpiar
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table mat-table [dataSource]="proveedores" class="mat-elevation-z0">
+          <ng-container matColumnDef="nombre_empresa">
+            <th mat-header-cell *matHeaderCellDef>Empresa</th>
+            <td mat-cell *matCellDef="let proveedor">{{ proveedor.nombre_empresa }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="contacto_nombre">
+            <th mat-header-cell *matHeaderCellDef>Contacto</th>
+            <td mat-cell *matCellDef="let proveedor">{{ proveedor.contacto_nombre }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let proveedor">{{ proveedor.email }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="telefono">
+            <th mat-header-cell *matHeaderCellDef>Teléfono</th>
+            <td mat-cell *matCellDef="let proveedor">{{ proveedor.telefono || '-' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="servicios_ofrecidos">
+            <th mat-header-cell *matHeaderCellDef>Servicios</th>
+            <td mat-cell *matCellDef="let proveedor">
+              <span>{{ getServiciosDisplay(proveedor.servicios_ofrecidos) }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="calificacion">
+            <th mat-header-cell *matHeaderCellDef>Calificación</th>
+            <td mat-cell *matCellDef="let proveedor">
+              <span *ngIf="proveedor.calificacion">{{ proveedor.calificacion }}/5</span>
+              <span *ngIf="!proveedor.calificacion">-</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="activo">
+            <th mat-header-cell *matHeaderCellDef>Activo</th>
+            <td mat-cell *matCellDef="let proveedor">
+              <mat-checkbox [checked]="proveedor.activo" disabled></mat-checkbox>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let proveedor">
+              <button mat-icon-button [routerLink]="['/admin/proveedores', proveedor.id]" color="primary">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button (click)="eliminarProveedor(proveedor.id!)" color="warn">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator
+          [length]="total"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (page)="onPageChange($event)">
+        </mat-paginator>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

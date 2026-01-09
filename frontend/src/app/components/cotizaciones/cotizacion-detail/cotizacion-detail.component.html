@@ -1,0 +1,106 @@
+<div class="cotizacion-detail-container" *ngIf="cotizacion">
+  <div class="header-actions">
+    <button mat-button routerLink="/admin/cotizaciones">
+      <mat-icon>arrow_back</mat-icon>
+      Volver
+    </button>
+    <button
+      *ngIf="cotizacion.estado === 'enviada' || cotizacion.estado === 'pendiente'"
+      mat-raised-button
+      color="primary"
+      (click)="aceptarCotizacion()">
+      <mat-icon>check</mat-icon>
+      Aceptar Cotización
+    </button>
+  </div>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Cotización {{ cotizacion.numero_cotizacion }}</mat-card-title>
+      <mat-card-subtitle>
+        <mat-chip [color]="getEstadoColor(cotizacion.estado || '')" selected>
+          {{ cotizacion.estado | titlecase }}
+        </mat-chip>
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="info-section">
+        <div class="info-row">
+          <div class="info-item">
+            <strong>Evento:</strong>
+            <span>{{ cotizacion.evento?.nombre || '-' }}</span>
+          </div>
+          <div class="info-item">
+            <strong>Proveedor:</strong>
+            <span>{{ cotizacion.proveedor?.nombre_empresa || '-' }}</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-item">
+            <strong>Fecha de Emisión:</strong>
+            <span>{{ cotizacion.fecha_emision | date: 'short' }}</span>
+          </div>
+          <div class="info-item" *ngIf="cotizacion.fecha_vencimiento">
+            <strong>Fecha de Vencimiento:</strong>
+            <span>{{ cotizacion.fecha_vencimiento | date: 'short' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="items-section">
+        <h3>Items</h3>
+        <table mat-table [dataSource]="cotizacion.items || []" class="mat-elevation-z0">
+          <ng-container matColumnDef="servicio">
+            <th mat-header-cell *matHeaderCellDef>Servicio</th>
+            <td mat-cell *matCellDef="let item">
+              {{ item.servicio?.nombre || '-' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="cantidad">
+            <th mat-header-cell *matHeaderCellDef>Cantidad</th>
+            <td mat-cell *matCellDef="let item">{{ item.cantidad }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="precio_unitario">
+            <th mat-header-cell *matHeaderCellDef>Precio Unitario</th>
+            <td mat-cell *matCellDef="let item">${{ item.precio_unitario | number: '1.2-2' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="subtotal">
+            <th mat-header-cell *matHeaderCellDef>Subtotal</th>
+            <td mat-cell *matCellDef="let item">${{ item.subtotal | number: '1.2-2' }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <div class="totals-section">
+        <div class="total-row">
+          <span>Subtotal:</span>
+          <span>${{ cotizacion.subtotal | number: '1.2-2' }}</span>
+        </div>
+        <div class="total-row">
+          <span>Impuestos:</span>
+          <span>${{ cotizacion.impuestos | number: '1.2-2' }}</span>
+        </div>
+        <div class="total-row" *ngIf="cotizacion.descuento">
+          <span>Descuento:</span>
+          <span>-${{ cotizacion.descuento | number: '1.2-2' }}</span>
+        </div>
+        <div class="total-row total-final">
+          <span><strong>Total:</strong></span>
+          <span><strong>${{ cotizacion.total | number: '1.2-2' }}</strong></span>
+        </div>
+      </div>
+
+      <div class="notas-section" *ngIf="cotizacion.notas">
+        <h3>Notas</h3>
+        <p>{{ cotizacion.notas }}</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

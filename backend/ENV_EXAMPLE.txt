@@ -1,0 +1,23 @@
+# Configuración del servidor
+PORT=3000
+NODE_ENV=development
+
+# Configuración de base de datos PostgreSQL
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=gestion_contratacion_tecnica
+DB_USER=postgres
+DB_PASSWORD=tu_password
+
+# JWT Secret
+JWT_SECRET=tu_secret_key_super_segura_aqui
+JWT_EXPIRE=7d
+
+# CORS (puedes especificar múltiples orígenes separados por comas)
+CORS_ORIGIN=http://localhost:4200,http://localhost:3000
+
+# Usuario Administrador por Defecto
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=admin123
+ADMIN_NOMBRE=Administrador
+

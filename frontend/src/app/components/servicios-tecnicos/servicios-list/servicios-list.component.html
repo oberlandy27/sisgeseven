@@ -1,0 +1,100 @@
+<div class="servicios-container">
+  <div class="header-actions">
+    <h1>Servicios Técnicos</h1>
+    <button mat-raised-button color="primary" [routerLink]="['/admin/servicios-tecnicos/nuevo']">
+      <mat-icon>add</mat-icon>
+      Nuevo Servicio
+    </button>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="filtros">
+        <mat-form-field appearance="outline">
+          <mat-label>Categoría</mat-label>
+          <mat-select [(ngModel)]="filtros.categoria" (selectionChange)="aplicarFiltros()">
+            <mat-option value="">Todas</mat-option>
+            <mat-option *ngFor="let categoria of categorias" [value]="categoria">
+              {{ categoria | titlecase }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+          <mat-select [(ngModel)]="filtros.activo" (selectionChange)="aplicarFiltros()">
+            <mat-option value="">Todos</mat-option>
+            <mat-option value="true">Activos</mat-option>
+            <mat-option value="false">Inactivos</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-button (click)="limpiarFiltros()">
+          <mat-icon>clear</mat-icon>
+          Limpiar
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table mat-table [dataSource]="servicios" class="mat-elevation-z0">
+          <ng-container matColumnDef="nombre">
+            <th mat-header-cell *matHeaderCellDef>Nombre</th>
+            <td mat-cell *matCellDef="let servicio">{{ servicio.nombre }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="categoria">
+            <th mat-header-cell *matHeaderCellDef>Categoría</th>
+            <td mat-cell *matCellDef="let servicio">
+              <mat-chip [color]="getCategoriaColor(servicio.categoria)" selected>
+                {{ servicio.categoria | titlecase }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="unidad_medida">
+            <th mat-header-cell *matHeaderCellDef>Unidad</th>
+            <td mat-cell *matCellDef="let servicio">{{ servicio.unidad_medida | titlecase }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="precio_base">
+            <th mat-header-cell *matHeaderCellDef>Precio Base</th>
+            <td mat-cell *matCellDef="let servicio">
+              <span *ngIf="servicio.precio_base">${{ servicio.precio_base | number: '1.2-2' }}</span>
+              <span *ngIf="!servicio.precio_base">-</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="activo">
+            <th mat-header-cell *matHeaderCellDef>Activo</th>
+            <td mat-cell *matCellDef="let servicio">
+              <mat-checkbox [checked]="servicio.activo" disabled></mat-checkbox>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let servicio">
+              <button mat-icon-button [routerLink]="['/admin/servicios-tecnicos', servicio.id]" color="primary">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button (click)="eliminarServicio(servicio.id!)" color="warn">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator
+          [length]="total"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (page)="onPageChange($event)">
+        </mat-paginator>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

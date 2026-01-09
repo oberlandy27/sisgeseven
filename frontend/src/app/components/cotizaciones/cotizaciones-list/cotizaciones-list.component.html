@@ -1,0 +1,96 @@
+<div class="cotizaciones-container">
+  <div class="header-actions">
+    <h1>Cotizaciones</h1>
+    <button mat-raised-button color="primary" [routerLink]="['/admin/cotizaciones/nueva']">
+      <mat-icon>add</mat-icon>
+      Nueva Cotización
+    </button>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="filtros">
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+          <mat-select [(ngModel)]="filtros.estado" (selectionChange)="aplicarFiltros()">
+            <mat-option value="">Todos</mat-option>
+            <mat-option *ngFor="let estado of estados" [value]="estado">
+              {{ estado | titlecase }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-button (click)="limpiarFiltros()">
+          <mat-icon>clear</mat-icon>
+          Limpiar
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table mat-table [dataSource]="cotizaciones" class="mat-elevation-z0">
+          <ng-container matColumnDef="numero_cotizacion">
+            <th mat-header-cell *matHeaderCellDef>Número</th>
+            <td mat-cell *matCellDef="let cotizacion">{{ cotizacion.numero_cotizacion }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="evento">
+            <th mat-header-cell *matHeaderCellDef>Evento</th>
+            <td mat-cell *matCellDef="let cotizacion">
+              {{ cotizacion.evento?.nombre || '-' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="proveedor">
+            <th mat-header-cell *matHeaderCellDef>Proveedor</th>
+            <td mat-cell *matCellDef="let cotizacion">
+              {{ cotizacion.proveedor?.nombre_empresa || '-' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="fecha_emision">
+            <th mat-header-cell *matHeaderCellDef>Fecha Emisión</th>
+            <td mat-cell *matCellDef="let cotizacion">
+              {{ cotizacion.fecha_emision | date: 'short' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef>Total</th>
+            <td mat-cell *matCellDef="let cotizacion">
+              ${{ cotizacion.total | number: '1.2-2' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="estado">
+            <th mat-header-cell *matHeaderCellDef>Estado</th>
+            <td mat-cell *matCellDef="let cotizacion">
+              <mat-chip [color]="getEstadoColor(cotizacion.estado || '')" selected>
+                {{ cotizacion.estado | titlecase }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let cotizacion">
+              <button mat-icon-button [routerLink]="['/admin/cotizaciones', cotizacion.id]" color="primary">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator
+          [length]="total"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (page)="onPageChange($event)">
+        </mat-paginator>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

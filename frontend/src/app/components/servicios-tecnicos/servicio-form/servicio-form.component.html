@@ -1,0 +1,69 @@
+<div class="servicio-form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ isEdit ? 'Editar Servicio Técnico' : 'Nuevo Servicio Técnico' }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="servicioForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre del Servicio</mat-label>
+            <input matInput formControlName="nombre" required>
+            <mat-error *ngIf="servicioForm.get('nombre')?.hasError('required')">
+              El nombre es requerido
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Categoría</mat-label>
+            <mat-select formControlName="categoria" required>
+              <mat-option *ngFor="let categoria of categorias" [value]="categoria">
+                {{ categoria | titlecase }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="servicioForm.get('categoria')?.hasError('required')">
+              La categoría es requerida
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Unidad de Medida</mat-label>
+            <mat-select formControlName="unidad_medida" required>
+              <mat-option *ngFor="let unidad of unidadesMedida" [value]="unidad">
+                {{ unidad | titlecase }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="servicioForm.get('unidad_medida')?.hasError('required')">
+              La unidad de medida es requerida
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Descripción</mat-label>
+            <textarea matInput formControlName="descripcion" rows="3"></textarea>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Precio Base</mat-label>
+            <input matInput type="number" formControlName="precio_base" min="0" step="0.01">
+            <span matPrefix>$&nbsp;</span>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/admin/servicios-tecnicos">Cancelar</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="loading || servicioForm.invalid">
+            {{ loading ? 'Guardando...' : (isEdit ? 'Actualizar' : 'Crear') }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+

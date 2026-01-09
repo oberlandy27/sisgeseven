@@ -1,0 +1,94 @@
+<div class="proveedor-form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ isEdit ? 'Editar Proveedor' : 'Nuevo Proveedor' }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="proveedorForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre de la Empresa</mat-label>
+            <input matInput formControlName="nombre_empresa" required>
+            <mat-error *ngIf="proveedorForm.get('nombre_empresa')?.hasError('required')">
+              El nombre de la empresa es requerido
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Nombre del Contacto</mat-label>
+            <input matInput formControlName="contacto_nombre" required>
+            <mat-error *ngIf="proveedorForm.get('contacto_nombre')?.hasError('required')">
+              El nombre del contacto es requerido
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" required>
+            <mat-error *ngIf="proveedorForm.get('email')?.hasError('required')">
+              El email es requerido
+            </mat-error>
+            <mat-error *ngIf="proveedorForm.get('email')?.hasError('email')">
+              Email inválido
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Teléfono</mat-label>
+            <input matInput formControlName="telefono">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Dirección</mat-label>
+            <input matInput formControlName="direccion">
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Calificación (0-5)</mat-label>
+            <input matInput type="number" formControlName="calificacion" min="0" max="5" step="0.1">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Años de Experiencia</mat-label>
+            <input matInput type="number" formControlName="experiencia_anos" min="0">
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <div class="servicios-section">
+            <label>Servicios Ofrecidos</label>
+            <div class="servicios-chips">
+              <mat-chip
+                *ngFor="let categoria of categoriasServicio"
+                [class.selected]="servicioSeleccionado(categoria)"
+                (click)="toggleServicio(categoria)">
+                {{ categoria | titlecase }}
+              </mat-chip>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Notas</mat-label>
+            <textarea matInput formControlName="notas" rows="3"></textarea>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/admin/proveedores">Cancelar</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="loading || proveedorForm.invalid">
+            {{ loading ? 'Guardando...' : (isEdit ? 'Actualizar' : 'Crear') }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+

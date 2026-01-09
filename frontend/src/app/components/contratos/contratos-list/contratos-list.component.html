@@ -1,0 +1,96 @@
+<div class="contratos-container">
+  <div class="header-actions">
+    <h1>Contratos</h1>
+    <button mat-raised-button color="primary" [routerLink]="['/admin/contratos/nuevo']">
+      <mat-icon>add</mat-icon>
+      Nuevo Contrato
+    </button>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="filtros">
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+          <mat-select [(ngModel)]="filtros.estado" (selectionChange)="aplicarFiltros()">
+            <mat-option value="">Todos</mat-option>
+            <mat-option *ngFor="let estado of estados" [value]="estado">
+              {{ estado | titlecase }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-button (click)="limpiarFiltros()">
+          <mat-icon>clear</mat-icon>
+          Limpiar
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table mat-table [dataSource]="contratos" class="mat-elevation-z0">
+          <ng-container matColumnDef="numero_contrato">
+            <th mat-header-cell *matHeaderCellDef>Número</th>
+            <td mat-cell *matCellDef="let contrato">{{ contrato.numero_contrato }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="evento">
+            <th mat-header-cell *matHeaderCellDef>Evento</th>
+            <td mat-cell *matCellDef="let contrato">
+              {{ contrato.evento?.nombre || '-' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="proveedor">
+            <th mat-header-cell *matHeaderCellDef>Proveedor</th>
+            <td mat-cell *matCellDef="let contrato">
+              {{ contrato.proveedor?.nombre_empresa || '-' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="fecha_firma">
+            <th mat-header-cell *matHeaderCellDef>Fecha Firma</th>
+            <td mat-cell *matCellDef="let contrato">
+              {{ contrato.fecha_firma | date: 'short' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="monto_total">
+            <th mat-header-cell *matHeaderCellDef>Monto Total</th>
+            <td mat-cell *matCellDef="let contrato">
+              ${{ contrato.monto_total | number: '1.2-2' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="estado">
+            <th mat-header-cell *matHeaderCellDef>Estado</th>
+            <td mat-cell *matCellDef="let contrato">
+              <mat-chip [color]="getEstadoColor(contrato.estado || '')" selected>
+                {{ contrato.estado | titlecase }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let contrato">
+              <button mat-icon-button [routerLink]="['/admin/contratos', contrato.id]" color="primary">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator
+          [length]="total"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (page)="onPageChange($event)">
+        </mat-paginator>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

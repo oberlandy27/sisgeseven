@@ -1,0 +1,64 @@
+<div class="contrato-detail-container" *ngIf="contrato">
+  <div class="header-actions">
+    <button mat-button routerLink="/admin/contratos">
+      <mat-icon>arrow_back</mat-icon>
+      Volver
+    </button>
+  </div>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Contrato {{ contrato.numero_contrato }}</mat-card-title>
+      <mat-card-subtitle>
+        <mat-chip [color]="getEstadoColor(contrato.estado || '')" selected>
+          {{ contrato.estado | titlecase }}
+        </mat-chip>
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="info-section">
+        <div class="info-row">
+          <div class="info-item">
+            <strong>Evento:</strong>
+            <span>{{ contrato.evento?.nombre || '-' }}</span>
+          </div>
+          <div class="info-item">
+            <strong>Proveedor:</strong>
+            <span>{{ contrato.proveedor?.nombre_empresa || '-' }}</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-item">
+            <strong>Fecha de Firma:</strong>
+            <span>{{ contrato.fecha_firma | date: 'short' }}</span>
+          </div>
+          <div class="info-item">
+            <strong>Monto Total:</strong>
+            <span>${{ contrato.monto_total | number: '1.2-2' }}</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-item">
+            <strong>Fecha Inicio Servicio:</strong>
+            <span>{{ contrato.fecha_inicio_servicio | date: 'short' }}</span>
+          </div>
+          <div class="info-item">
+            <strong>Fecha Fin Servicio:</strong>
+            <span>{{ contrato.fecha_fin_servicio | date: 'short' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="condiciones-section" *ngIf="contrato.condiciones_pago">
+        <h3>Condiciones de Pago</h3>
+        <p>{{ contrato.condiciones_pago }}</p>
+      </div>
+
+      <div class="notas-section" *ngIf="contrato.notas">
+        <h3>Notas</h3>
+        <p>{{ contrato.notas }}</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
